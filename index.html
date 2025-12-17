@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #gaveta{
+            width: 250px;
+            height: 100vh;
+            background-color: red;
+            position: fixed;
+            top: 0;
+            left: -250px;
+            transition-duration: 200ms;
+            z-index: 2;
+            &.active{
+                left: 0;
+            }
+        }
+        #overlay{
+            width: 100%;
+            height: 100%;
+            background-color: #00000080;
+            position: fixed;
+            top: 0;
+            left: 0;
+            transition-duration: 200ms;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1;
+            &.active{
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button onclick="menu()">Abrir gaveta</button>
+    <div id="gaveta"></div>
+    <div id="overlay" onclick="menu()"></div>
+    <h1>Alunos:</h1>
+    <div id="container"></div>
+
+    <script src="index.js"></script>
+    <script>
+        
+        function menu(){
+            let gaveta = document.querySelector("#gaveta");
+            let overlay = document.querySelector("#overlay");
+            if(gaveta.classList.contains("active")){
+                gaveta.classList.remove('active');
+                overlay.classList.remove('active');
+            }else{
+                gaveta.classList.add('active');
+                overlay.classList.add('active');
+            }
+        }
+
+
+    </script>
+</body>
+</html>
